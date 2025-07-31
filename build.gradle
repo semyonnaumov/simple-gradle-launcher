@@ -1,0 +1,21 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.naumov'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://repo.gradle.org/gradle/libs-releases' }
+}
+
+dependencies {
+    implementation 'org.gradle:gradle-tooling-api:8.14.3'
+    implementation 'org.jetbrains:annotations:26.0.2'
+    runtimeOnly 'org.slf4j:slf4j-simple:1.7.10'
+}
+
+application {
+    mainClass = 'SimpleGradleLauncher'
+}
