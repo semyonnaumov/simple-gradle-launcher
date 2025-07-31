@@ -8,14 +8,14 @@ import java.util.Objects;
 
 public class SimpleGradleLauncher {
     public static void main(String[] args) {
-        if (args.length != 3) throw new IllegalArgumentException("Invalid number of arguments");
+        if (args.length != 3) throw new IllegalArgumentException("Expected 3 arguments (Gradle project dir, Gradle user home dir, Tasks) but got " + args.length);
 
         Path projectDir = Objects.requireNonNull(Paths.get(args[0]));
         Path gradleUserHomeDir = Objects.requireNonNull(Paths.get(args[1]));
         String tasks = Objects.requireNonNull(args[2]);
 
         System.out.println("Starting Gradle build via Tooling API");
-        System.out.println("Gradle project dir: " + gradleUserHomeDir);
+        System.out.println("Gradle project dir: " + projectDir);
         System.out.println("Gradle user home dir: " + gradleUserHomeDir);
         System.out.println("Tasks: " + tasks);
 
